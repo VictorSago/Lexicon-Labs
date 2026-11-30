@@ -45,6 +45,22 @@ def exercise_4():
         print(avg_by_district)
 
 
+# Exercise 5
+# Label (y): price_kr, the value we want to predict.
+# Features (X): area_m2, distance_center_km, year_built, 
+# maybe district and/or rooms, maybe even the presence or absence of 
+# a balcony -- all the things that can plausibly affect the price
+# This is regression: price_kr is a continuous number, not a category.
+
+# Exercise 6
+# a) Supervised, regression (the label is a number)
+# b) Supervised, classification
+# c) Unsupervised, (clustering)
+# d) Supervised, regression (minutes is a number)
+# e) Supervised, classification
+# f) Unsupervised (anomaly detection)
+
+
 if __name__ == "__main__":
     exercise_1()
     exercise_2()
