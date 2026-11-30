@@ -7,3 +7,4 @@ matplotlib
 seaborn
 ipykernel
 scipy
+scikit-learn
