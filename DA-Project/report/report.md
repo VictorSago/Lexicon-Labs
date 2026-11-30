@@ -6,19 +6,19 @@
 
 Three questions were asked of a table of 3,201 films:
 
-- do films with bigger budgets earn more
-- do critics and audiences rate films alike
-- how do genres differ in ratings and in money?
+- Do films with bigger budgets earn more?
+- Do critics and audiences rate films alike?
+- How do genres differ in ratings and in money?
 
 They matter because a budget is decided before a film exists, and ratings shape how a film is received. The report also states how far the data can be trusted to answer them.
 
 ## The data
 
-The data set is `movies.csv` from the vega-datasets collection (3,201 rows, 16 columns; one row is one film), together with `genre_groups.csv`, which assigns the 12 genres to 5 groups. No page that could be opened names who compiled the data or how the films were chosen. The data itself suggests that it was collected before October 2010: the latest release year is 2011, and no film is dated October or November 2010. Money is shown in millions; the currency is not stated.
+The data set is `movies.csv` from the vega-datasets collection (3,201 rows, 16 columns; one row is one film), together with `genre_groups.csv`, which assigns the 12 genres to 5 groups. No page that could be opened names who compiled the data or how the films were chosen. The data itself suggests that it was collected before October 2010: the latest release year is 2011, and no film is dated October or November 2010. The amounts in the money columns are given in full (the largest worldwide gross is about 2.77 billion), and the currency is not stated.
 
 ## What was done to the data
 
-Four problems were fixed. 22 release dates that were a century too late (for example 2025 for a film from 1925) were corrected. 18 titles with garbled accents were repaired. 66 US and 47 worldwide gross values of 0, which cannot be real earnings, were replaced by missing values. The column `US DVD Sales` (82% missing) was dropped. No row was duplicated. The genre table was merged on `Major Genre`: all 3,201 rows were kept, 2,926 were matched, and the 275 films without a genre were labelled `Unknown` and left out of genre comparisons. Six columns were created, among them the Rotten Tomatoes rating rescaled to 0–10, its gap to the IMDB rating, and gross divided by budget. Medians are used throughout, because the worldwide gross is strongly skewed (mean 86.6 million, median 32.2 million).
+Three problems were fixed. 22 release dates that were a century too late (for example 2025 for a film from 1925) were corrected. 18 titles with garbled accents were repaired. 66 US and 47 worldwide gross values of 0, which cannot be real earnings, were replaced by missing values. In addition, the column `US DVD Sales` (82% missing) was dropped. There were no duplicated rows in the dataset. The genre table was merged on `Major Genre`: all 3,201 rows were kept, 2,926 were matched, and the 275 films without a genre were labelled `Unknown` and left out of genre comparisons. Six columns were created, among them the Rotten Tomatoes rating rescaled to 0–10 (`RT Rating (0-10)`), its gap to the IMDB rating (`Rating Gap`), and gross divided by budget (`Gross Multiple`). Medians are used throughout, because the worldwide gross is strongly skewed (mean 86.6 million, median 32.2 million).
 
 ## Findings
 
@@ -48,4 +48,6 @@ Four problems were fixed. 22 release dates that were a century too late (for exa
 
 Bigger budgets bring bigger earnings, but not a better return per unit of budget. Critics and audiences largely agree on which films are better, but not on how good they are, and genres differ in ratings and money in different ways. These patterns describe one sample of films, collected around 2010 with an undocumented origin and selection, and should be read as descriptions and not as causes.
 
-*Sources: vega-datasets (https://github.com/vega/vega-datasets); Technology Policy Institute, "Rotten Tomatoes and IMDB Reviews Strongly Correlated With Movie Revenues" (https://techpolicyinstitute.org/publications/miscellaneous/rotten-tomatoes-and-imdb-reviews-strongly-correlated-with-movie-revenues/).*
+*Sources:*  
+*vega-datasets:* [https://github.com/vega/vega-datasets](https://github.com/vega/vega-datasets)  
+*Technology Policy Institute:* ["Rotten Tomatoes and IMDB Reviews Strongly Correlated With Movie Revenues"](https://techpolicyinstitute.org/publications/miscellaneous/rotten-tomatoes-and-imdb-reviews-strongly-correlated-with-movie-revenues/)
