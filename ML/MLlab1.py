@@ -58,7 +58,7 @@ with pd.option_context("display.float_format", "{:,.2f}".format):
 
 
 # Exercise 7
-print("--- Exercise 7 ---")
+#print("--- Exercise 7 ---")
 _, ax = plt.subplots()
 
 ax.scatter(x=df["area_m2"], y=df["price_kr"], alpha=0.4)
@@ -71,3 +71,14 @@ ax.set_ylabel("Price (million kr)")
 plt.show()
 # Points go up to the right, clustering about the central diagonal, 
 # but with a lot of spread
+
+
+# Exercise 8
+print("--- Exercise 8 ---")
+X = df[["area_m2"]]
+y = df["price_kr"]
+model = LinearRegression()
+model.fit(X, y)
+print("LR Model coefficient:", model.coef_)
+print("LR Model intercept:", model.intercept_)
+# Each extra m² adds about coef_ kr to the predicted price.
