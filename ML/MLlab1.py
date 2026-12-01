@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
 import sklearn
 from sklearn.linear_model import LinearRegression
@@ -27,7 +28,6 @@ print("The shape of this data:", df.shape)
 # Exercise 3
 print("--- Exercise 3 ---")
 with pd.option_context("display.float_format", "{:,.2f}".format):
-    #print(df["price_kr"].describe())
     print("Cheapest:", df["price_kr"].describe()["min"])
     print("Average price:", df["price_kr"].describe()["mean"])
     print("Most expensive:", df["price_kr"].describe()["max"])
@@ -58,7 +58,6 @@ with pd.option_context("display.float_format", "{:,.2f}".format):
 
 
 # Exercise 7
-#print("--- Exercise 7 ---")
 _, ax = plt.subplots()
 
 ax.scatter(x=df["area_m2"], y=df["price_kr"], alpha=0.4)
@@ -79,6 +78,37 @@ X = df[["area_m2"]]
 y = df["price_kr"]
 model = LinearRegression()
 model.fit(X, y)
+# Each extra m^2 adds about coef_ kr to the predicted price.
 print("LR Model coefficient:", model.coef_)
 print("LR Model intercept:", model.intercept_)
-# Each extra m² adds about coef_ kr to the predicted price.
+
+
+# Exercise 9
+print("--- Exercise 9 ---")
+new_apartment = pd.DataFrame({"area_m2": [70]})
+print(f"New price: {model.predict(new_apartment)[0]:,.0f} kr")
+
+
+# Exercise 10
+print("--- Exercise 10 ---")
+new_apartments = pd.DataFrame({"area_m2": [30, 70, 120]})
+predictions = model.predict(new_apartments)
+with np.printoptions(formatter={"float_kind": "{:,.0f}".format}):
+    print(predictions)
+print(f"Difference for 40: {predictions[1] - predictions[0]:,.0f}", 
+      f" 40 * coef_:{40 * model.coef_[0]:,.0f}")
+print(f"Difference for 40: {predictions[2] - predictions[1]:,.0f}", 
+      f" 50 * coef_:{50 * model.coef_[0]:,.0f}")
+
+
+# Exercise 11
+print("--- Exercise 11 ---")
+X_two = df[["area_m2", "distance_center_km"]]
+model_two = LinearRegression()
+model_two.fit(X_two, y)
+new_apartments_two = pd.DataFrame({"area_m2": [70, 70], "distance_center_km": [1, 8]})
+predictions_two = model_two.predict(new_apartments_two)
+with np.printoptions(formatter={"float_kind": "{:,.0f}".format}):
+    print(predictions_two)
+# How much cheaper 8 km out
+print(f"Difference: {predictions_two[0] - predictions_two[1]:,.0f}")
