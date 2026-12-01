@@ -61,8 +61,26 @@ def exercise_4():
 # f) Unsupervised (anomaly detection)
 
 
+# Exercise 7
+def exercise_7():
+    print("--- Exercise 7 ---")
+    _, ax = plt.subplots(figsize=(10, 5))
+
+    ax.scatter(x=df["area_m2"], y=df["price_kr"], alpha=0.4)
+
+    ax.grid(visible=True, alpha=0.3)
+    ax.set_title("Apartment price vs. area")
+    ax.set_xlabel("Area (m²)")
+    ax.set_ylabel("Price (million kr)")
+
+    plt.show()
+    # Pattern: points go up to the right, so bigger apartments cost more,
+    # but with a lot of spread.
+
+
 if __name__ == "__main__":
     exercise_1()
     exercise_2()
     exercise_3()
     exercise_4()
+    exercise_7()
