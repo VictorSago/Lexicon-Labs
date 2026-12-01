@@ -37,3 +37,19 @@ print("--- Exercise 4 ---")
 print(pd.Series(linreg.coef_, index=X.columns))
 # Balcony: the coefficient of balcony (kr added, all else equal).
 # Distance: the coefficient of distance_center_km (negative = cheaper per km).
+
+
+# Exercise 5
+print("--- Exercise 5 ---")
+new_apartment = pd.DataFrame({
+    "area_m2": [65],
+    "rooms": [3],
+    "floor": [2],
+    "year_built": [1995],
+    "district": ["Luthagen"],
+    "distance_center_km": [1.8],
+    "balcony": [1],
+    "fee_kr": [3500],
+})
+new_apartment = pd.get_dummies(new_apartment, dtype=int).reindex(columns=X.columns, fill_value=0)
+print(f"New apartment price: {linreg.predict(new_apartment)[0]:,.0f}")
