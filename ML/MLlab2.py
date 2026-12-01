@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import pandas as pd
+from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 
 
@@ -16,3 +17,23 @@ apartments = apartments_raw.copy()
 y = apartments["price_kr"]
 X = pd.get_dummies(apartments.drop(columns=["price_kr"]), dtype=int)
 print(X.columns)
+
+
+# Exercise 2
+print("--- Exercise 2 ---")
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+print(len(X_train), len(X_test))
+
+
+# Exercise 3
+print("--- Exercise 3 ---")
+linreg = LinearRegression()
+linreg.fit(X_train, y_train)
+print(linreg.score(X_test, y_test))
+
+
+# Exercise 4
+print("--- Exercise 4 ---")
+print(pd.Series(linreg.coef_, index=X.columns))
+# Balcony: the coefficient of balcony (kr added, all else equal).
+# Distance: the coefficient of distance_center_km (negative = cheaper per km).
