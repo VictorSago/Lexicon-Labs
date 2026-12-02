@@ -3,6 +3,7 @@
 from pathlib import Path
 import pandas as pd
 from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.tree import DecisionTreeClassifier, export_text
 from sklearn.model_selection import train_test_split
 
 
@@ -74,3 +75,28 @@ Xc_train, Xc_test, yc_train, yc_test = train_test_split(
 log_reg = LogisticRegression(max_iter=1000)
 log_reg.fit(Xc_train, yc_train)
 print(log_reg.score(Xc_test, yc_test))
+
+
+# Exercise 8
+print("--- Exercise 8 ---")
+first_five = Xc_test.head(5)
+probabilities = log_reg.predict_proba(first_five)
+predictions = log_reg.predict(first_five)
+for proba, pred in zip(probabilities, predictions):
+    print(proba.round(3), pred)
+# Each row: [probability of staying (0), probability of churning (1)].
+# The prediction is 1 when the second number is above 0.5.
+
+
+# Exercise 9
+print("--- Exercise 9 ---")
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+tree.fit(Xc_train, yc_train)
+print(tree.score(Xc_test, yc_test))
+
+
+# Exercise 10
+print("--- Exercise 10 ---")
+print(export_text(tree, feature_names=list(Xc.columns)))
+# The first question is `days_since_last_order <= 185.50` - the first line 
+# of the printout. Yes, it makes sense.
