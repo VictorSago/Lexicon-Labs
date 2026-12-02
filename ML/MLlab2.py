@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.model_selection import train_test_split
 
 
@@ -21,20 +21,22 @@ print(X.columns)
 
 # Exercise 2
 print("--- Exercise 2 ---")
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-print(len(X_train), len(X_test))
+Xa_train, Xa_test, ya_train, ya_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+    )
+print(len(Xa_train), len(Xa_test))
 
 
 # Exercise 3
 print("--- Exercise 3 ---")
-linreg = LinearRegression()
-linreg.fit(X_train, y_train)
-print(linreg.score(X_test, y_test))
+lin_reg = LinearRegression()
+lin_reg.fit(Xa_train, ya_train)
+print(lin_reg.score(Xa_test, ya_test))
 
 
 # Exercise 4
 print("--- Exercise 4 ---")
-print(pd.Series(linreg.coef_, index=X.columns))
+print(pd.Series(lin_reg.coef_, index=X.columns))
 # Balcony: the coefficient of balcony (kr added, all else equal).
 # Distance: the coefficient of distance_center_km (negative = cheaper per km).
 
@@ -52,4 +54,23 @@ new_apartment = pd.DataFrame({
     "fee_kr": [3500],
 })
 new_apartment = pd.get_dummies(new_apartment, dtype=int).reindex(columns=X.columns, fill_value=0)
-print(f"New apartment price: {linreg.predict(new_apartment)[0]:,.0f}")
+print(f"New apartment price: {lin_reg.predict(new_apartment)[0]:,.0f}")
+
+
+# Exercise 6
+print("--- Exercise 6 ---")
+churn = churn_raw.copy()
+print(churn["churned"].value_counts())
+# Stayed: 834, Left: 166
+
+
+# Exercise 7
+print("--- Exercise 7 ---")
+Xc = churn.drop(columns=["customer_id", "churned"])
+yc = churn["churned"]
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, test_size=0.2, random_state=42, stratify=yc
+    )
+log_reg = LogisticRegression(max_iter=1000)
+log_reg.fit(Xc_train, yc_train)
+print(log_reg.score(Xc_test, yc_test))
