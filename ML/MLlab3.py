@@ -8,6 +8,7 @@ from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import confusion_matrix
 
 
 DATA = Path(__file__).parent
@@ -43,3 +44,12 @@ Xd_test_scaled = Xd_test / 16
 mlp = MLPClassifier(hidden_layer_sizes=(50,), max_iter=1000, random_state=42)
 mlp.fit(Xd_train_scaled, yd_train)
 print(mlp.score(Xd_test_scaled, yd_test))
+
+
+# Exercise 4
+print("--- Exercise 4 ---")
+yd_pred = mlp.predict(Xd_test_scaled)
+print(confusion_matrix(yd_test, yd_pred))
+# Row = the real digit, column = the network's guess.
+# The network sometimes confuses 8 with 1, or 1 with 8. And, occasionally, it
+# may think that a 0 is a 4, or that a 6 is an 8.
