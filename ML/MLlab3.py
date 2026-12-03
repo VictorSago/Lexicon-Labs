@@ -1,0 +1,31 @@
+
+# Machine Learning, Lab 3
+
+from pathlib import Path
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+
+DATA = Path(__file__).parent
+digits = load_digits()
+churn_raw = pd.read_csv(DATA / "churn.csv")
+churn = churn_raw.copy()
+
+
+# Exercise 1
+print("--- Exercise 1 ---")
+print(digits.data.shape)
+print(digits.target[:10])
+plt.imshow(digits.images[0], cmap="Greys")
+plt.show()
+
+
+# Exercise 2
+print("--- Exercise 2 ---")
+Xd_train, Xd_test, yd_train, yd_test = train_test_split(digits.data, digits.target, test_size=0.2, random_state=42, stratify=digits.target)
+log_reg = LogisticRegression(max_iter=5000)
+log_reg.fit(Xd_train, yd_train)
+print(log_reg.score(Xd_test, yd_test))
