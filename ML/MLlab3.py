@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
+from sklearn.neural_network import MLPClassifier
 
 
 DATA = Path(__file__).parent
@@ -25,7 +26,20 @@ plt.show()
 
 # Exercise 2
 print("--- Exercise 2 ---")
-Xd_train, Xd_test, yd_train, yd_test = train_test_split(digits.data, digits.target, test_size=0.2, random_state=42, stratify=digits.target)
+Xd_train, Xd_test, yd_train, yd_test = train_test_split(
+    digits.data, digits.target, 
+    test_size=0.2, random_state=42, 
+    stratify=digits.target
+    )
 log_reg = LogisticRegression(max_iter=5000)
 log_reg.fit(Xd_train, yd_train)
 print(log_reg.score(Xd_test, yd_test))
+
+
+# Exercise 3
+print("--- Exercise 3 ---")
+Xd_train_scaled = Xd_train / 16
+Xd_test_scaled = Xd_test / 16
+mlp = MLPClassifier(hidden_layer_sizes=(50,), max_iter=1000, random_state=42)
+mlp.fit(Xd_train_scaled, yd_train)
+print(mlp.score(Xd_test_scaled, yd_test))
