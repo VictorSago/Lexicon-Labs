@@ -53,3 +53,16 @@ print(confusion_matrix(yd_test, yd_pred))
 # Row = the real digit, column = the network's guess.
 # The network sometimes confuses 8 with 1, or 1 with 8. And, occasionally, it
 # may think that a 0 is a 4, or that a 6 is an 8.
+
+
+# Exercise 5
+print("--- Exercise 5 ---")
+for sizes in [(5,), (20,), (50,), (100,), (100, 50)]:
+    mlp_sized = MLPClassifier(hidden_layer_sizes=sizes, 
+                              max_iter=1000, random_state=42)
+    mlp_sized.fit(Xd_train_scaled, yd_train)
+    print(f"{sizes}: {mlp_sized.score(Xd_test_scaled, yd_test):.3f}")
+# Does bigger always mean better?
+# No - networks with hidden layers of sizes 20, 100, 100 + 50 all have the
+# same accuracy of 0.981, while the previous network with a hidden layer of
+# 50 nodes has a slightly higher accuracy of 0.983
