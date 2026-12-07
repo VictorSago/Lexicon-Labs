@@ -8,3 +8,4 @@ seaborn
 ipykernel
 scipy
 scikit-learn
+jupyter
