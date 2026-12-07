@@ -57,7 +57,7 @@ print(confusion_matrix(yd_test, yd_pred))
 
 # Exercise 5
 print("--- Exercise 5 ---")
-for sizes in [(5,), (20,), (50,), (100,), (100, 50)]:
+for sizes in [(5,), (20,), (100,), (100, 50)]:
     mlp_sized = MLPClassifier(hidden_layer_sizes=sizes, 
                               max_iter=1000, random_state=42)
     mlp_sized.fit(Xd_train_scaled, yd_train)
@@ -66,3 +66,26 @@ for sizes in [(5,), (20,), (50,), (100,), (100, 50)]:
 # No - networks with hidden layers of sizes 20, 100, 100 + 50 all have the
 # same accuracy of 0.981, while the previous network with a hidden layer of
 # 50 nodes has a slightly higher accuracy of 0.983
+
+
+# Exercise 6
+print("--- Exercise 6 ---")
+fig, ax = plt.subplots()
+ax.plot(mlp.loss_curve_)
+ax.set_xlabel("epoch")
+ax.set_ylabel("loss")
+ax.grid(visible=True, alpha=0.3)
+plt.show()
+print(mlp.n_iter_)
+# The loss drops fast at first, then flattens out. It train for 353 iterations.
+
+
+# Exercise 7
+print("--- Exercise 7 ---")
+first_wrong = (yd_pred != yd_test).argmax()
+fig, ax = plt.subplots()
+ax.imshow(Xd_test[first_wrong].reshape(8, 8), cmap="Greys")
+plt.show()
+print(f"Real: {yd_test[first_wrong]}, guess: {yd_pred[first_wrong]}")
+# The first wrong is a somewhat blurred 6 that the network thought is an 8.
+# A human would probably recognize it as a 6.
