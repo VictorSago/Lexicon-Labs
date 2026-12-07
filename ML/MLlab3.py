@@ -7,8 +7,9 @@ import matplotlib.pyplot as plt
 from sklearn.datasets import load_digits
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
-from sklearn.neural_network import MLPClassifier
+from sklearn.linear_model import LogisticRegression, LinearRegression
+from sklearn.neural_network import MLPClassifier, MLPRegressor
+from sklearn.compose import TransformedTargetRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import confusion_matrix, recall_score
 
@@ -60,8 +61,10 @@ print(confusion_matrix(yd_test, yd_pred))
 # Exercise 5
 print("--- Exercise 5 ---")
 for sizes in [(5,), (20,), (100,), (100, 50)]:
-    mlp_sized = MLPClassifier(hidden_layer_sizes=sizes, 
-                              max_iter=1000, random_state=42)
+    mlp_sized = MLPClassifier(
+        hidden_layer_sizes=sizes, 
+        max_iter=1000, random_state=42
+        )
     mlp_sized.fit(Xd_train_scaled, yd_train)
     print(f"{sizes}: {mlp_sized.score(Xd_test_scaled, yd_test):.3f}")
 # Does bigger always mean better?
@@ -102,12 +105,15 @@ Xc_train, Xc_test, yc_train, yc_test = train_test_split(
     test_size=0.2, random_state=42, stratify=yc
     )
 
-mlp_raw = MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42)
+mlp_raw = MLPClassifier(
+    hidden_layer_sizes=(20,), max_iter=1000, random_state=42
+    )
 mlp_raw.fit(Xc_train, yc_train)
 
 mlp_pipe = make_pipeline(
-    StandardScaler(),
-    MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42))
+    StandardScaler(), 
+    MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42)
+    )
 mlp_pipe.fit(Xc_train, yc_train)
 
 for name, model in [("no scaling", mlp_raw), ("scaled", mlp_pipe)]:
@@ -121,7 +127,51 @@ for name, model in [("no scaling", mlp_raw), ("scaled", mlp_pipe)]:
 # Exercise 9
 print("--- Exercise 9 ---")
 # Advice: use the logistic regression (or at least start with it).
-# Reason 1: the dataset is a small table (1000 rows); the neural network gains
-# nothing here, and it needs scaling and tuning to even match the simpler model.
+# Reason 1: the dataset is a small table (1000 rows); the neural network 
+# gains nothing here, and it needs scaling and tuning to even match 
+# the simpler model.
 # Reason 2: logistic regression is fast, gives probabilities, and its
-# coefficients are easy to explain to the webshop; a neural network is a black box.
+# coefficients are easy to explain to the webshop; a neural network 
+# is a black box.
+
+
+# Exercise 10
+print("--- Exercise 10 ---")
+apartments_raw = pd.read_csv(DATA / "apartments.csv")
+apartments = apartments_raw.copy()
+
+Xa = pd.get_dummies(apartments.drop(columns=["price_kr"]), dtype=int)
+ya = apartments["price_kr"]
+Xa_train, Xa_test, ya_train, ya_test = train_test_split(
+    Xa, ya, 
+    test_size=0.2, random_state=42
+    )
+
+lin_reg = LinearRegression()
+lin_reg.fit(Xa_train, ya_train)
+print(f"LinearRegression: {lin_reg.score(Xa_test, ya_test):.3f}")
+
+# With X scaled
+mlp_reg = make_pipeline(
+    StandardScaler(), 
+    MLPRegressor(hidden_layer_sizes=(50, 50), max_iter=5000, random_state=42)
+    )
+mlp_reg.fit(Xa_train, ya_train)
+print(f"MLP, X scaled: {mlp_reg.score(Xa_test, ya_test):.3f}")
+
+# With both X and y scaled
+mlp_reg_y = TransformedTargetRegressor(
+    regressor=make_pipeline(
+        StandardScaler(), 
+        MLPRegressor(
+            hidden_layer_sizes=(50, 50), max_iter=5000, random_state=42
+            )
+        ), 
+    transformer=StandardScaler()
+    )
+mlp_reg_y.fit(Xa_train, ya_train)
+print(f"MLP, X and y scaled: {mlp_reg_y.score(Xa_test, ya_test):.3f}")
+# Of the three models the simplest one - LinearRegression - achieves highest 
+# accuracy on this small dataset (0.932 against 0.910 for the MLP where both 
+# X and y are scaled). But it also reports that, after 5000 iterations the 
+# optimization hasn't yet converged.
