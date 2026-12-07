@@ -5,10 +5,12 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_digits
+from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
-from sklearn.metrics import confusion_matrix
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import confusion_matrix, recall_score
 
 
 DATA = Path(__file__).parent
@@ -70,7 +72,7 @@ for sizes in [(5,), (20,), (100,), (100, 50)]:
 
 # Exercise 6
 print("--- Exercise 6 ---")
-fig, ax = plt.subplots()
+_, ax = plt.subplots()
 ax.plot(mlp.loss_curve_)
 ax.set_xlabel("epoch")
 ax.set_ylabel("loss")
@@ -83,9 +85,43 @@ print(mlp.n_iter_)
 # Exercise 7
 print("--- Exercise 7 ---")
 first_wrong = (yd_pred != yd_test).argmax()
-fig, ax = plt.subplots()
+_, ax = plt.subplots()
 ax.imshow(Xd_test[first_wrong].reshape(8, 8), cmap="Greys")
 plt.show()
 print(f"Real: {yd_test[first_wrong]}, guess: {yd_pred[first_wrong]}")
 # The first wrong is a somewhat blurred 6 that the network thought is an 8.
 # A human would probably recognize it as a 6.
+
+
+# Exercise 8
+print("--- Exercise 8 ---")
+Xc = churn.drop(columns=["customer_id", "churned"])
+yc = churn["churned"]
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, 
+    test_size=0.2, random_state=42, stratify=yc
+    )
+
+mlp_raw = MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42)
+mlp_raw.fit(Xc_train, yc_train)
+
+mlp_pipe = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(hidden_layer_sizes=(20,), max_iter=1000, random_state=42))
+mlp_pipe.fit(Xc_train, yc_train)
+
+for name, model in [("no scaling", mlp_raw), ("scaled", mlp_pipe)]:
+    pred = model.predict(Xc_test)
+    print(f"{name}: accuracy {model.score(Xc_test, yc_test):.2f}, "
+          f"recall {recall_score(yc_test, pred):.2f}")
+# The accuracy in the two models is practically the same, 
+# but recall is twice as high in the scaled model.
+
+
+# Exercise 9
+print("--- Exercise 9 ---")
+# Advice: use the logistic regression (or at least start with it).
+# Reason 1: the dataset is a small table (1000 rows); the neural network gains
+# nothing here, and it needs scaling and tuning to even match the simpler model.
+# Reason 2: logistic regression is fast, gives probabilities, and its
+# coefficients are easy to explain to the webshop; a neural network is a black box.
