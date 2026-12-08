@@ -43,7 +43,7 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 ## Requirements checklist *(temporary)*
 
 - [x] 1 Understand the task
-- [ ] 2 Clean the data
+- [x] 2 Clean the data
 - [ ] 3 Explore with charts (3 charts, each with a takeaway)
 - [ ] 4 Prepare the data (X, y, one-hot, 80/20 split with `stratify=y`)
 - [ ] 5 Baseline (logistic regression)
@@ -63,7 +63,6 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 - Source research: who collected the data, and who is in it?
 - Req 4: `customerID` is not a feature. `TotalCharges` is almost `tenure` × `MonthlyCharges`; decide whether to keep it, and why. `Churn` --> 1/0.
 - Day 4: decide on the optional 60/20/20 split before choosing settings in req 6.
-- Day 9: check that the root `.gitignore` covers `.ipynb_checkpoints/`, that the libraries are in the root `requirements.txt`, and that the repo link opens in a private window.
 
 ## Working conventions *(temporary)*
 
