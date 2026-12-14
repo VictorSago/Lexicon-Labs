@@ -61,7 +61,6 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 ## Open points *(temporary)*
 
 - Source research: who collected the data, and who is in it?
-- Day 4: decide on the optional 60/20/20 split before choosing settings in req 6.
 
 ## Working conventions *(temporary)*
 
