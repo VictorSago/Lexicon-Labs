@@ -48,7 +48,7 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 - [x] 4 Prepare the data (X, y, one-hot, 80/20 split with `stratify=y`)
 - [x] 5 Baseline (logistic regression)
 - [x] 6 Compare more models (three or more, one table)
-- [ ] 7 Evaluate (accuracy, confusion matrix, recall, majority baseline, train vs test)
+- [x] 7 Evaluate (accuracy, confusion matrix, recall, majority baseline, train vs test)
 - [ ] 8 Explain what the model learned
 - [ ] 9 Conclusion and advice (at least two limitations)
 
