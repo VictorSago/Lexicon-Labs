@@ -37,8 +37,8 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 | 6 | Mon 14 Dec | Req 6, part 2: MLP. One comparison table. Req 7 write-up. |
 | 7 | Tue 15 Dec | Req 8 (what the model learned). Req 9 first draft. |
 | 8 | Wed 16 Dec | Optional extras (k-means, 60/20/20) or buffer. |
-| 9 | Thu 17 Dec | Polish. Reread every Markdown cell. Restart and Run All. Check the repo link. |
-| 10 | Fri 18 Dec | Final run and hand-in (link to the GitHub repo). |
+| 9 | Thu 17 Dec | Polish. Reread every Markdown cell. Restart and Run All. |
+| 10 | Fri 18 Dec | Final run and hand-in. |
 
 ## Requirements checklist *(temporary)*
 
