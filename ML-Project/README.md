@@ -52,12 +52,6 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 - [x] 8 Explain what the model learned
 - [ ] 9 Conclusion and advice (at least two limitations)
 
-## Cleaning decisions so far *(temporary; moves into the notebook)*
-
-- Rows: 7 043 before and 7 043 after; nothing removed.
-- `TotalCharges`: text --> number; 11 blanks (single space, all `tenure` 0) filled with 0.
-- `No internet service` / `No phone service` in seven columns replaced by `No` (the information is still in `InternetService` and `PhoneService`).
-
 ## Open points *(temporary)*
 
 - Source research: who collected the data, and who is in it?
@@ -74,5 +68,5 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 
 ## How to run
 
-Open `telco_project.ipynb` in Jupyter from this folder and choose Run All.  
+Open `telcodata.ipynb` in Jupyter from this folder and choose Run All.  
 *(Final version: add the libraries used and the main result.)*
