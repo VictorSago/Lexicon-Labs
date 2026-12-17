@@ -50,7 +50,7 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 - [x] 6 Compare more models (three or more, one table)
 - [x] 7 Evaluate (accuracy, confusion matrix, recall, majority baseline, train vs test)
 - [x] 8 Explain what the model learned
-- [ ] 9 Conclusion and advice (at least two limitations)
+- [x] 9 Conclusion and advice (at least two limitations)
 
 ## Open points *(temporary)*
 
