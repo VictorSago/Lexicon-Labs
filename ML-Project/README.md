@@ -1,9 +1,6 @@
 
 # Telco churn: Predict with Machine Learning
 
-> **Provisional.** This file is a working document. Sections marked *(temporary)* are removed when they are no longer useful;
-> the rest is rewritten at the end.
-
 Individual project in the Lexicon machine learning course. Deadline: **Fri 18 Dec 2026**.
 
 ## The question
@@ -18,54 +15,12 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 
 ```text
 <repo-root>/
-└── <telco-project>/
+└── <ML-Project>/
     ├── data/
     │   └── telco_churn.csv
     ├── telco_project.ipynb
     └── README.md
 ```
-
-## Schedule *(temporary; removed when the project is done)*
-
-| Day | Date | Work |
-| --- | --- | --- |
-| 1 | Mon 7 Dec | Setup. Req 1 (question, y, mistake costs). Source research. Req 2 (inspect, start cleaning). |
-| 2 | Tue 8 Dec | Finish req 2. Start req 3 (charts). |
-| 3 | Wed 9 Dec | Finish req 3. Req 4 (X/y, one-hot encoding, 80/20 split, defend every column). |
-| 4 | Thu 10 Dec | Req 5 (baseline). Req 7 helpers: majority baseline, confusion matrix, recall, train vs test. |
-| 5 | Fri 11 Dec | Req 6, part 1: decision tree and k-NN, one setting each, pipelines for scaling. |
-| 6 | Mon 14 Dec | Req 6, part 2: MLP. One comparison table. Req 7 write-up. |
-| 7 | Tue 15 Dec | Req 8 (what the model learned). Req 9 first draft. |
-| 8 | Wed 16 Dec | Optional extras (k-means, 60/20/20) or buffer. |
-| 9 | Thu 17 Dec | Polish. Reread every Markdown cell. Restart and Run All. |
-| 10 | Fri 18 Dec | Final run and hand-in. |
-
-## Requirements checklist *(temporary)*
-
-- [x] 1 Understand the task
-- [x] 2 Clean the data
-- [x] 3 Explore with charts (at least 3 charts, each with a takeaway)
-- [x] 4 Prepare the data (X, y, one-hot, 80/20 split with `stratify=y`)
-- [x] 5 Baseline (logistic regression)
-- [x] 6 Compare more models (three or more, one table)
-- [x] 7 Evaluate (accuracy, confusion matrix, recall, majority baseline, train vs test)
-- [x] 8 Explain what the model learned
-- [x] 9 Conclusion and advice (at least two limitations)
-- [x] 10 Optional: k-means clustering
-
-## Open points *(temporary)*
-
-- Source research: who collected the data, and who is in it?
-
-## Working conventions *(temporary)*
-
-- Notebook: one Markdown heading per requirement, a short "Done when" line under it.
-- `RANDOM_STATE = 42` set in the first code cell.
-- Raw data is loaded as `churn_raw` and copied at once; all work is on the copy `churn`.
-- Double quotes for strings; `display()` for DataFrames; object-oriented Matplotlib with keyword arguments (`fig, ax = plt.subplots(...)`).
-- One variable name per model and per split (`logreg`, `tree`, `knn`, `mlp`, `X_train`, ...).
-- Commit after each step, with the prefix `ML Project:` (for example `ML Project: Req 2 - clean TotalCharges`).
-- Run from the project folder so that `Path("data") / "telco_churn.csv"` works.
 
 ## How to run
 
