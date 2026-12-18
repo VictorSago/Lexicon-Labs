@@ -51,6 +51,7 @@ The dataset is `telco_churn.csv`, IBM sample data (Telco Customer Churn), 7 043 
 - [x] 7 Evaluate (accuracy, confusion matrix, recall, majority baseline, train vs test)
 - [x] 8 Explain what the model learned
 - [x] 9 Conclusion and advice (at least two limitations)
+- [x] 10 Optional: k-means clustering
 
 ## Open points *(temporary)*
 
