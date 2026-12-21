@@ -46,8 +46,10 @@ print(greetings)
 # Exercise 5
 print("--- Exercise 5 ---")
 question = "Suggest one name for a new bike shop. Answer with the name only."
+print("With temperature 0:")
 for i in range(3):
     print(f"Name {i + 1}:", ask(question, temperature=0))
+print("With temperature 1.5:")
 for i in range(3):
     print(f"Name {i + 1}:", ask(question, temperature=1.5))
 # In the first case, the answer is "Pedal & Co." every time
@@ -116,8 +118,8 @@ throwaway_question = "Hi!"
 questions = [
     "Explain what a hash table is in two sentences.",
     "What is the capital of Australia, and why isn't it Sydney?",
-    "Give me three tips for learning a new programming language.",
-]
+    "Give me three tips for learning a new programming language."
+    ]
 models = ["llama3.2:1b", MODEL]
 results = {}
 
@@ -128,15 +130,15 @@ for model in models:
     # Warm-up call, so that loading the model isn't included in the timings
     ollama.chat(
         model=model,
-        messages=[{"role": "user", "content": throwaway_question}],
-    )
+        messages=[{"role": "user", "content": throwaway_question}]
+        )
 
     for number, question in enumerate(questions, start=1):
         start = time.perf_counter()
         response = ollama.chat(
             model=model,
-            messages=[{"role": "user", "content": question}],
-        )
+            messages=[{"role": "user", "content": question}]
+            )
         elapsed = time.perf_counter() - start
         speed = response.eval_count / elapsed
 
