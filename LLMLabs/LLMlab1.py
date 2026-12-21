@@ -57,8 +57,44 @@ for i in range(3):
 print("--- Exercise 6 ---")
 print(1, ask("My name is Alex."))
 print(2, ask("What is my name?"))
-# ask() behaves like a function with no state: its reply can depend only on
+# `ask()` behaves like a function with no state: its reply can depend only on
 # the model's fixed weights, the arguments and random sampling. The second call
 # sends a message list containing only "What is my name?", so "Alex" is not
 # part of its input. Chat applications seem to remember because they send the
 # whole conversation again with every new message.
+
+# Exercise 7
+print("--- Exercise 7 ---")
+print("Latest Python:", ask("What is the newest version of Python you know about?"))
+print("Latest News:", ask("What happened in the news yesterday?"))
+# The newest Python the model knows about is Python 3.11 which, according to 
+# the model, was released on 2022-12-01. The answer was quite long, listing 
+# that version's improvements and other unrelated information.
+# About the news, the model informed us that it's "not capable of providing 
+# real-time news updates or information about current events." It also 
+# informed us that its training data "is based on a snapshot of knowledge up 
+# to December 2023", and that it doesn't have "the ability to browse the 
+# internet or access current news." It also provided unasked for advice about
+# how one can "stay up-to-date on current news".
+#
+# Given the knowledge cutoff date of December 2023, The news answer makes 
+# sense, but the Python answer only partly: 3.11 was released 2022-10-24 -- 
+# not 2022-12-01. And 3.12 was released 2023-10-02 -- before the given 
+# knowledge cutoff date. The newest events are thinly covered in the training 
+# data, and the model generates likely text rather than looking facts up, so 
+# it can be out of date and still sound certain, which explains the wrong 
+# dates for Python version releases.
+
+# Exercise 8
+print("--- Exercise 8 ---")
+question = "How many times does the letter r appear in the word strawberry?"
+for i in range(10):
+    print(i, ask(question))
+print("Python's answer:", "strawberry".count("r"))
+# The model got "3" only 4 times (3 times as the word "three" and once as the 
+# number "3") out of 10 attempts, and "2" the other 6 times (all as the word 
+# "twice"), while Python always says 3. The model doesn't see letters: 
+# "strawberry" arrives as a few multi-letter tokens, so the positions of the 
+# r's are hidden inside them. It also doesn't count, it generates a 
+# likely-looking answer, and since sampling is random, the answer varies 
+# between runs.
