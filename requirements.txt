@@ -2,6 +2,7 @@ pymongo
 requests
 python-dotenv
 fastapi[standard]
+numpy
 pandas==3.0.5
 matplotlib
 seaborn
@@ -9,3 +10,5 @@ ipykernel
 scipy
 scikit-learn
 jupyter
+pydantic
+ollama
