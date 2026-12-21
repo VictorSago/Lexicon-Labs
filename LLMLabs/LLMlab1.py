@@ -52,3 +52,13 @@ for i in range(3):
 # In the first case, the answer is "Pedal & Co." every time
 # In the second case, the answers include "Pedal & Co.", "Pedalworks", 
 # "Pedalcraft Co.", "Pedal Fusion", "GearHub", "CycleHub".
+
+# Exercise 6
+print("--- Exercise 6 ---")
+print(1, ask("My name is Alex."))
+print(2, ask("What is my name?"))
+# ask() behaves like a function with no state: its reply can depend only on
+# the model's fixed weights, the arguments and random sampling. The second call
+# sends a message list containing only "What is my name?", so "Alex" is not
+# part of its input. Chat applications seem to remember because they send the
+# whole conversation again with every new message.
