@@ -98,3 +98,13 @@ print("Python's answer:", "strawberry".count("r"))
 # r's are hidden inside them. It also doesn't count, it generates a 
 # likely-looking answer, and since sampling is random, the answer varies 
 # between runs.
+
+# Exercise 9
+# A chatbot writes its answer one small piece at a time. It splits text into
+# tokens, which are short chunks of words, and at each step it predicts the
+# next token, based on everything written so far. It can do this because of
+# training: it was shown enormous amounts of text and adjusted itself until
+# it got good at guessing what comes next. The temperature setting decides
+# how adventurous the guess is: low means it always picks the most likely
+# token, high means it sometimes picks unlikely ones, so answers become more
+# varied. Repeating this guess token after token produces the whole answer.
