@@ -30,7 +30,7 @@ import sqlite3
 from pathlib import Path
 from contextlib import contextmanager
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DB = PROJECT_ROOT / "DBFiles" / "webshop.db"
 
 DB_PATH = Path(os.environ.get("WEBSHOP_DB", DEFAULT_DB))
