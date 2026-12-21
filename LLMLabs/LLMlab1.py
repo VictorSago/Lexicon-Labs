@@ -1,4 +1,5 @@
 
+import time
 import ollama
 
 MODEL = "llama3.2"
@@ -108,3 +109,59 @@ print("Python's answer:", "strawberry".count("r"))
 # how adventurous the guess is: low means it always picks the most likely
 # token, high means it sometimes picks unlikely ones, so answers become more
 # varied. Repeating this guess token after token produces the whole answer.
+
+# Exercise 10
+print("--- Exercise 10 ---")
+throwaway_question = "Hi!"
+questions = [
+    "Explain what a hash table is in two sentences.",
+    "What is the capital of Australia, and why isn't it Sydney?",
+    "Give me three tips for learning a new programming language.",
+]
+models = ["llama3.2:1b", MODEL]
+results = {}
+
+for model in models:
+    print(f"=== {model} ===")
+    results[model] = {}
+
+    # Warm-up call, so that loading the model isn't included in the timings
+    ollama.chat(
+        model=model,
+        messages=[{"role": "user", "content": throwaway_question}],
+    )
+
+    for number, question in enumerate(questions, start=1):
+        start = time.perf_counter()
+        response = ollama.chat(
+            model=model,
+            messages=[{"role": "user", "content": question}],
+        )
+        elapsed = time.perf_counter() - start
+        speed = response.eval_count / elapsed
+
+        results[model][number] = {"time": elapsed, "speed": speed}
+
+        print(f"Question {number}:", question)
+        print("Answer:", response.message.content)
+        print(f"Time: {elapsed:.2f} s")
+        print(f"Speed: {speed:.1f} tokens per second")
+
+# Summary table
+column_width = 26
+header = "Question".ljust(10)
+for model in models:
+    header += model.center(column_width)
+print()
+print(header)
+print("-" * len(header))
+for number in range(1, len(questions) + 1):
+    row = str(number).ljust(10)
+    for model in models:
+        time_taken = results[model][number]["time"]
+        speed = results[model][number]["speed"]
+        row += f"{time_taken:.2f} s, {speed:.1f} tok/s".center(column_width)
+    print(row)
+
+# The simpler model takes less time to answer, and has a higher token/s speed, 
+# but its answers are shorter and less exhaustive.
