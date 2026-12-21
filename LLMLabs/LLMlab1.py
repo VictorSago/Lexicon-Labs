@@ -41,3 +41,14 @@ def ask(prompt, temperature=0.7):
 print("--- Exercise 4 ---")
 greetings = ask("Greet me in three different languages.")
 print(greetings)
+
+# Exercise 5
+print("--- Exercise 5 ---")
+question = "Suggest one name for a new bike shop. Answer with the name only."
+for i in range(3):
+    print(f"Name {i + 1}:", ask(question, temperature=0))
+for i in range(3):
+    print(f"Name {i + 1}:", ask(question, temperature=1.5))
+# In the first case, the answer is "Pedal & Co." every time
+# In the second case, the answers include "Pedal & Co.", "Pedalworks", 
+# "Pedalcraft Co.", "Pedal Fusion", "GearHub", "CycleHub".
