@@ -1,0 +1,14 @@
+Rental prices
+
+City bike: 15 euro per day. 
+E-bike: 35 euro per day.
+Cargo bike: 45 euro per day.
+Kids bike: 8 euro per day.
+
+Rentals of 3 days or more get 15 % off the total price. A week (7 days) costs the same as 5 days.
+
+Helmets are free with every rental. A child seat costs 5 euro per rental, not per day. A phone holder costs 2 euro per rental.
+
+A deposit of 100 euro is needed for e-bikes and cargo bikes. It is paid back when the bike is returned without damage. Members do not pay a deposit.
+
+Customers must be at least 16 years old to rent an e-bike or a cargo bike. Customers under 18 need a parent's signature.

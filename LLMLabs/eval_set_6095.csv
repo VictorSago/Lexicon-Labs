@@ -1,0 +1,11 @@
+question,expected,source
+In which year was Brightline Bikes founded?,2014,about_us.txt
+How much does an e-bike cost per day?,35,rental_prices.txt
+How big is the deposit for an e-bike?,100,rental_prices.txt
+Until what time is the Central Station shop open?,21:00,opening_hours.txt
+Can I get my bike repaired at Central Station?,Harbour,opening_hours.txt
+How much does a basic service cost?,49,repairs.txt
+How long is the warranty on repairs?,3 months,repairs.txt
+How much does the membership cost per year?,90,membership.txt
+How much do I pay if I cancel 10 hours before the rental?,50,booking_and_cancellation.txt
+How much does delivery cost for a 3-day rental?,20,delivery.txt
