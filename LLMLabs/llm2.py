@@ -77,3 +77,27 @@ print("Compare to calculated price:", 35 * 3 * (1 - 0.15))
 # number right, since each step becomes context for the next. If only the 
 # total is needed, the steps can be kept but marked, e.g. a final line 
 # starting with "TOTAL:", which code can then pick out.
+
+
+# Exercise 4
+print("\n\n--- Exercise 4 ---")
+questions = [
+    "List the bike types as a bullet list. Output only this list.",
+    "Generate a Markdown table with the columns Bike for bike types, and Price"
+    " for price per day. Output only the table.",
+    "Which is the cheapest bike type? Answer with one word."
+    ]
+for i, q in enumerate(questions, start=1):
+    print("Question", i)
+    print(ask(instructions + q), "\n")
+# To get the model to answer with only the list I had to add "Output only this 
+# list." Without it, the model complained and hedged, and gave much more than 
+# just the list. Using `temperature=0` didn't seem to affect the answer But 
+# adding that constraint at the end did the trick -- it correctly listed the 
+# four bike types.
+# For the second question, the model also added something at the end every 
+# time, for example "Let me know if you'd like me to help with anything else!". 
+# It did so until I added "Output only the table." at the end -- then it output
+# the table and nothing but the table. The bike types and prices were correct.
+# The third question went well from the start, outputting "Kids" at every run, 
+# and no adjustment was needed.
