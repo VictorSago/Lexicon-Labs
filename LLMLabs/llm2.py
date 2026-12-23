@@ -48,6 +48,32 @@ print("-- Without system message: --")
 print(ask(question))
 print("\n-- With system message: --")
 print(ask(question, system=system_msg))
-# Outcomes: In the first case, a longish general text, while in the second a
+# Outcomes: In the first case, a long general text, while in the second a
 # short 2-sentence answer. Facts were invented in both cases: the names of 
 # bike rental shops in the first case, and the shop's inventory in the second.
+
+
+# Exercise 3
+print("\n\n--- Exercise 3 ---")
+with open(DATA / "brightline" / "rental_prices.txt") as f:
+    rental_prices = f.read()
+instructions = (
+    "Answer the question using only the price list. "
+    "If asked 'how much', calculate step by step, then give the total.\n\n"
+    "Price list:\n"
+    "###\n" + rental_prices + "###\n\n"
+    )
+question = "How much does an e-bike cost for three days?"
+model_prompt = instructions + "Question: " + question + "\n"
+print(ask(model_prompt, temperature=0))
+print("Compare to calculated price:", 35 * 3 * (1 - 0.15))
+# The output depends heavily on the instructions. When instruction was just
+# "Aswer the question using only the price list.", the model answered a variant
+# of: "The price list does not mention the cost of an e-bike. It only mentions 
+# the rental price, which is 35 euro per day." Adding to the instructions the 
+# line with "calculate step by step" resulted in a correct calculations and a 
+# correct answer, but then the model also prints the steps, and asking it to 
+# print only the total doesn't work: the steps are what make the model get the 
+# number right, since each step becomes context for the next. If only the 
+# total is needed, the steps can be kept but marked, e.g. a final line 
+# starting with "TOTAL:", which code can then pick out.
