@@ -119,7 +119,7 @@ print("-- Few-shot --")
 for message in customer_messages:
     classification_fewshot = (
         "Classify the message as booking, repair, complaint, damage, or other. Answer with one word for the category.\n"
-        "Message: Can I book two city bikes for Friday?\n"
+        "Message: Can I rent two city bikes for Friday?\n"
         "Category: booking\n\n"
         "Message: My gears are slipping, can you fix them?\n"
         "Category: repair\n\n"
@@ -129,5 +129,44 @@ for message in customer_messages:
         "Category:"
     )
     print(ask(classification_fewshot, temperature=0))
-# With these examples, the few-shot variant did extremely poorly. There are 
-# too few messages to make a proper set of examples for the model.
+# With these examples, the few-shot variant did extremely poorly, even worse 
+# than the zero-shot. There are too few messages to make a proper set of 
+# examples for the model. And, having read the messages, examples I can come 
+# up with risk too much similarity with the messages, which will cause the 
+# model to overfit. It would have helped to include definition for the 
+# different categories.
+
+
+# Exercise 6
+print("\n\n--- Exercise 6 ---")
+with open(DATA / "brightline" / "rental_prices.txt") as f:
+    rental_prices = f.read()
+with open(DATA / "brightline" / "membership.txt") as f:
+    membership_conditions = f.read()
+instructions = (
+    "Answer the question using only the price list and data between '###'.\n"
+    "Price list and data:\n"
+    "###\n" + rental_prices + "\n" + membership_conditions + "###\n\n"
+    )
+question = "A member rents 2 e-bikes for 4 days. What is the total price?"
+question1 = question + " Answer with the number only."
+question2 = question + " Calculate step-by-step, then give the total."
+simple_prompt = instructions + "Question: " + question1 + "\n"
+sbs_prompt = instructions + "Question: " + question2 + "\n"
+print("-- Simple --")
+print(ask(simple_prompt, temperature=0))
+print("-- Step-by-step --")
+print(ask(sbs_prompt, temperature=0))
+true_calc = 2 * 35 * 4 * (1 - 0.15) * (1 - 0.1)
+print(f"Compare to calculated price: {round(true_calc, 2):.2f} euros")
+# The model did poorly in both cases. In the simple case, it was closer to the 
+# correct value before I added "Answer with the number only" -- it calculated 
+# step-by-step, and got the right calculation, correctly applied discounts, 
+# but added for some reason a child seat and a phone holder. With the added 
+# instruction it did much worse, though. With the step-by-step instructions 
+# the model does the correct calculations, applies both discounts correctly, 
+# doesn't add anything extra, but misses the fact that there are 2 bikes being 
+# rented, so its answer is half of the expected price. 
+# There is also some variation between runs: the step-by-step calculations 
+# resulted most often in a price of 107.1 euros, but at some runs it gave 126 
+# euros, missing the 3-day discount.
