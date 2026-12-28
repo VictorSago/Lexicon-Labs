@@ -101,3 +101,33 @@ for i, q in enumerate(questions, start=1):
 # the table and nothing but the table. The bike types and prices were correct.
 # The third question went well from the start, outputting "Kids" at every run, 
 # and no adjustment was needed.
+
+
+# Exercise 5
+print("\n\n--- Exercise 5 ---")
+with open(DATA / "brightline" / "customer_messages.txt") as f:
+    customer_messages = [m.strip() for m in f.read().split("---")]
+print("-- Zero-shot --")
+for message in customer_messages:
+    classification_0shot = (
+        "Classify the message as booking, repair, complaint, damage, or other. Answer with one word for the category.\n"
+        "Message: " + message.strip() + "\n"
+    )
+    print(ask(classification_0shot, temperature=0))
+print("---------")
+print("-- Few-shot --")
+for message in customer_messages:
+    classification_fewshot = (
+        "Classify the message as booking, repair, complaint, damage, or other. Answer with one word for the category.\n"
+        "Message: Can I book two city bikes for Friday?\n"
+        "Category: booking\n\n"
+        "Message: My gears are slipping, can you fix them?\n"
+        "Category: repair\n\n"
+        "Message: I booked a city bike yesterday, but when I came in today only cargo bikes were available.\n"
+        "Category: complaint\n\n"
+        "Message: " + message.strip() + "\n"
+        "Category:"
+    )
+    print(ask(classification_fewshot, temperature=0))
+# With these examples, the few-shot variant did extremely poorly. There are 
+# too few messages to make a proper set of examples for the model.
