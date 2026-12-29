@@ -27,3 +27,4 @@ DBFiles/*
 
 # Temp files and scratch
 scratch/
+scratch*

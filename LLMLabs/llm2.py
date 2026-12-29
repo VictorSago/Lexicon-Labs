@@ -184,3 +184,58 @@ print("-- Only 'don't' --")
 print(ask(negative))
 print("\n-- Say what to do --")
 print(ask(positive))
+
+
+# Exercise 8
+print("\n\n--- Exercise 8 ---")
+cargo_prompt = (
+    "Write a product text about the cargo bike. The intended audience are parents. "
+    "Mention that the price is 45 euro per day, and that it fits two children. "
+    "Write exactly 3 sentences."
+    )
+for i in range(5):
+    text = ask(cargo_prompt)
+    print(i + 1, text, "\n")
+# v1: "Write a product text about the cargo bike."
+#     -> Long text sounding like an advertisement.
+# v2: + "Mention the price, 45 euro per day."
+#     Changed: added the price, the missing fact.
+#     -> Still a long text, sounding like an ad, but this time with a price.
+# v3: + "Write exactly 3 sentences."
+#     Changed: added a length limit.
+#     -> Length OK, price OK.
+# v4: "Write a product text about the cargo bike. The intended audience are parents. "
+#     + "Mention that the price is 45 euro per day. "
+#     + "Write exactly 3 sentences."
+#     Changed: added the intended audience.
+#     -> Length OK, price OK, but still sounding like an ad.
+# v5: "Write a product text about the cargo bike. The intended audience are parents. "
+#     + "Mention that the price is 45 euro per day, and that it fits two children. "
+#     + "Write exactly 3 sentences. "
+#     + "Output only the text."
+#     Changed: added the second required fact, that it fits two children.
+#     -> Length OK, price OK, but still sounding like an ad.
+# Each version was run in a 5 times in a loop, at least once:
+# ```
+# for i in range(5):
+#   text = ask(cargo_prompt)
+#   print(i + 1, text, "\n")
+# ```
+# The loop was removed in the final version of the code.
+
+
+# Exercise 9
+# Original: "help me with an email to a customer"
+#
+# Rewritten:
+# Role: You are a friendly support agent for Brightline Bikes, a bike rental shop.
+# Task: Write a reply to the customer email below.
+# Context: The customer email and the shop's policy text, each between
+#   ### markers. Use only the facts in the policy text.
+# Format: A short email: a greeting, at most 4 sentences, and a friendly
+#   sign-off from Brightline Bikes.
+# Examples: One short example reply that shows the tone, for instance:
+#   "Hi Anna! Thanks for your message. Kids bikes are available from
+#   8 euro per day. Welcome to Brightline Bikes!"
+# Constraints: If the answer is not in the policy text, say that you will
+#   ask a colleague. Never promise refunds.
