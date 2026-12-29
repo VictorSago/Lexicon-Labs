@@ -170,3 +170,17 @@ print(f"Compare to calculated price: {round(true_calc, 2):.2f} euros")
 # There is also some variation between runs: the step-by-step calculations 
 # resulted most often in a price of 107.1 euros, but at some runs it gave 126 
 # euros, missing the 3-day discount.
+
+
+# Exercise 7
+print("\n\n--- Exercise 7 ---")
+topic = "Explain how e-bike batteries work."
+negative = topic + " Don't use technical words."
+positive = (
+    topic + " Use words a 12-year-old understands, and compare the "
+    "battery to something from everyday life."
+    )
+print("-- Only 'don't' --")
+print(ask(negative))
+print("\n-- Say what to do --")
+print(ask(positive))
